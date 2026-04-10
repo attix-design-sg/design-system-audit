@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Design System Audit",
+  "description": "Audit any page against your design tokens. Find drift, mismatches, and ambiguous usage.",
+  "version": "0.5.0",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Design System Audit",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "run-audit": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+A",
+        "mac": "Command+Shift+A"
+      },
+      "description": "Run design system audit on the current tab"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": ["<all_urls>"]
+}

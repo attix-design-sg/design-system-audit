@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DS Audit — Token Projects</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <header class="page-header">
+        <div class="page-header-inner">
+          <div class="brand">
+            <span class="brand-mark">▣</span>
+            <span class="brand-name">DS&nbsp;AUDIT</span>
+            <span class="brand-version">v0.4 / TOKEN PROJECTS</span>
+          </div>
+          <div class="page-header-actions">
+            <button id="btn-new" class="btn-primary">+ NEW PROJECT</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="sidebar">
+          <div class="sidebar-label">PROJECTS</div>
+          <ul id="project-list" class="project-list" role="list"></ul>
+          <div id="sidebar-empty" class="sidebar-empty" hidden>
+            No projects yet.<br />Click <strong>NEW PROJECT</strong> to start.
+          </div>
+        </aside>
+
+        <section class="editor" id="editor" hidden>
+          <div class="editor-header">
+            <input
+              id="project-name"
+              type="text"
+              class="project-name-input"
+              placeholder="Untitled project"
+              spellcheck="false"
+            />
+            <div class="editor-actions">
+              <button id="btn-delete" class="btn-danger">DELETE</button>
+              <button id="btn-save" class="btn-primary">SAVE</button>
+            </div>
+          </div>
+
+          <div class="editor-tabs">
+            <button class="tab tab--active" data-tab="css">UPLOAD CSS</button>
+            <button class="tab" data-tab="json">PASTE JSON</button>
+            <button class="tab" data-tab="preview">PREVIEW</button>
+          </div>
+
+          <div class="tab-panel tab-panel--active" data-panel="css">
+            <p class="hint">
+              Upload a <code>tokens.css</code> file. The parser extracts declarations from
+              top-level <code>:root</code> and <code>[data-theme="..."]</code> blocks,
+              resolves <code>var()</code> references, and separates primitive tokens
+              (<code>--color-blue-700</code>) from semantic tokens
+              (<code>--color-primary-main</code>). Audits will prefer semantic matches over
+              primitives.
+            </p>
+            <label class="file-drop" for="css-file-input">
+              <span class="file-drop-glyph">⬆</span>
+              <span class="file-drop-text">Click to choose a .css file</span>
+              <input id="css-file-input" type="file" accept="text/css,.css" hidden />
+            </label>
+            <div id="css-status" class="parse-status" hidden></div>
+          </div>
+
+          <div class="tab-panel" data-panel="json">
+            <p class="hint">
+              Paste a flat JSON object mapping CSS variable names to values. Use this if your
+              tokens are already a single-layer JSON file. For multi-theme, use the CSS tab.
+            </p>
+            <textarea
+              id="json-input"
+              class="json-input"
+              spellcheck="false"
+              placeholder='{
+  "--color-primary": "#1a1a2e",
+  "--color-bg": "#ffffff",
+  "--font-family-base": "Inter, sans-serif",
+  "--font-size-base": "16px",
+  "--spacing-md": "16px"
+}'
+            ></textarea>
+            <div class="paste-actions">
+              <button id="btn-load-example" class="btn-secondary">LOAD EXAMPLE</button>
+              <button id="btn-parse" class="btn-secondary">PARSE INTO PROJECT</button>
+            </div>
+            <div id="parse-status" class="parse-status" hidden></div>
+          </div>
+
+          <div class="tab-panel" data-panel="preview">
+            <div id="preview-summary" class="preview-summary"></div>
+            <div class="theme-toggle">
+              <span class="theme-toggle-label">THEME</span>
+              <button class="theme-btn theme-btn--active" data-theme="light">LIGHT</button>
+              <button class="theme-btn" data-theme="dark">DARK</button>
+            </div>
+            <div id="token-preview" class="token-preview"></div>
+          </div>
+        </section>
+
+        <section class="editor editor--empty" id="editor-empty">
+          <div class="editor-empty-inner">
+            <div class="editor-empty-glyph">◇</div>
+            <h2>No project selected</h2>
+            <p>Pick one from the sidebar, or create a new project to get started.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="css-parser.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design System Audit</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▣</span>
+        <span class="brand-name">DS&nbsp;AUDIT</span>
+        <span class="brand-version">v0.5</span>
+      </div>
+      <button id="btn-options" class="btn-icon" title="Manage token projects" aria-label="Settings">⚙</button>
+    </header>
+
+    <section class="project-bar">
+      <div class="project-bar-label">PROJECT</div>
+      <select id="project-select" class="project-select" aria-label="Active project"></select>
+    </section>
+
+    <section class="actions">
+      <button id="btn-run" class="btn-primary">
+        <span class="btn-primary-label">RUN AUDIT</span>
+        <span class="btn-primary-shortcut">⌘⇧A</span>
+      </button>
+    </section>
+
+    <section id="status" class="status" hidden aria-live="polite" role="status"></section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-state-glyph" aria-hidden="true">∅</div>
+      <h2 class="empty-state-title">No report yet</h2>
+      <p class="empty-state-body">
+        Pick a project above and hit <strong>RUN AUDIT</strong> to scan the active tab.
+      </p>
+      <p class="empty-state-hint">
+        First time? <a href="#" id="link-options">Add a token project →</a>
+      </p>
+    </section>
+
+    <section id="report" class="report" hidden>
+      <div id="coverage-banner" class="coverage-banner" hidden></div>
+
+      <div class="totals">
+        <button class="total total--mismatch" data-bucket="mismatches" aria-pressed="true">
+          <span class="total-count" id="total-mismatch">0</span>
+          <span class="total-label">MISMATCH</span>
+        </button>
+        <button class="total total--ambiguous" data-bucket="ambiguous">
+          <span class="total-count" id="total-ambiguous">0</span>
+          <span class="total-label">AMBIGUOUS</span>
+        </button>
+        <button class="total total--match" data-bucket="matches">
+          <span class="total-count" id="total-match">0</span>
+          <span class="total-label">MATCH</span>
+        </button>
+      </div>
+
+      <div class="findings-toolbar">
+        <input
+          type="search"
+          id="filter-input"
+          class="filter-input"
+          placeholder="filter by property, value, selector…"
+          aria-label="Filter findings"
+        />
+        <div class="findings-toolbar-row" id="filter-row">
+          <select id="kind-filter" class="kind-filter" aria-label="Filter by kind">
+            <option value="">all kinds</option>
+          </select>
+          <select id="importance-filter" class="importance-filter" aria-label="Filter by importance">
+            <option value="">all importance</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="findings-list" class="findings-list" role="list"></ul>
+
+      <!-- Pinned footer: always visible -->
+      <div class="report-footer">
+        <div class="report-actions">
+          <button id="btn-export-scope" class="btn-scope" title="Toggle: export all vs. only what's visible">ALL</button>
+          <button id="btn-copy" class="btn-secondary">COPY JSON</button>
+          <button id="btn-download" class="btn-secondary">DOWNLOAD</button>
+        </div>
+        <div id="filtered-footnote" class="filtered-footnote" hidden></div>
+      </div>
+    </section>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
